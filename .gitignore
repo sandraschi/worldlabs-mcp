@@ -69,3 +69,7 @@ _dashboard/
 
 reports/
 data/
+
+# editor and agent backup files
+*.bak-*
+*.bak_*
