@@ -34,6 +34,13 @@ param(
 
 # Set error action preference
 $ErrorActionPreference = "Stop"
+
+# A PowerShell 7 parent hands Windows PowerShell 5.1 its PSModulePath; 5.1 then cannot
+# load Get-FileHash and 20 other built-in commands (BUG-095). Put its own modules first.
+if ($PSVersionTable.PSEdition -eq 'Desktop') {
+    $ownModules = Join-Path $PSHOME 'Modules'
+    if ($env:PSModulePath -notlike "$ownModules*") { $env:PSModulePath = "$ownModules;$env:PSModulePath" }
+}
 $PSDefaultParameterValues['*:ErrorAction'] = 'Stop'
 
 $Verbose = $VerbosePreference -eq 'Continue'
